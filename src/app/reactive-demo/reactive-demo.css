@@ -1,0 +1,8 @@
+.form-card {
+  border-radius: 15px;
+  transition: 0.3s ease;
+}
+
+.form-card:hover {
+  transform: scale(1.02);
+}

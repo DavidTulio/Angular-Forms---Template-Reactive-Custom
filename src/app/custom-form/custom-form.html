@@ -1,0 +1,65 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-lg p-4">
+      <div class="card-header text-center">
+        <h3>Fitness Membership Signup</h3>
+      </div>
+
+      <form [formGroup]="fitnessForm" (ngSubmit)="submit()" class="mt-3">
+
+        <div class="mb-3">
+          <label>Full Name</label>
+          <input class="form-control" formControlName="fullName">
+          <div class="text-danger" *ngIf="fitnessForm.get('fullName')?.touched && fitnessForm.get('fullName')?.invalid">
+            Name is required
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Age</label>
+          <input type="number" class="form-control" formControlName="age">
+          <div class="text-danger" *ngIf="fitnessForm.get('age')?.touched && fitnessForm.get('age')?.invalid">
+            Must be 18 or older
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" class="form-control" formControlName="email">
+        </div>
+
+        <div class="mb-3">
+          <label>Height (cm)</label>
+          <input type="number" class="form-control" formControlName="height">
+        </div>
+
+        <div class="mb-3">
+          <label>Weight (kg)</label>
+          <input type="number" class="form-control" formControlName="weight">
+        </div>
+
+        <div class="mb-3">
+          <label>Phone</label>
+          <input class="form-control" formControlName="phone">
+          <div class="text-danger" *ngIf="fitnessForm.get('phone')?.touched && fitnessForm.get('phone')?.invalid">
+            Must be 10 digits
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Plan</label>
+          <select class="form-select" formControlName="plan">
+            <option value="">Select Plan</option>
+            <option>Basic</option>
+            <option>Premium</option>
+            <option>VIP</option>
+          </select>
+        </div>
+
+        <button class="btn btn-success w-100" [disabled]="fitnessForm.invalid">
+          Submit
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
